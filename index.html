@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAZA, assistant de retouche</title>
+<meta name="description" content="ZAZA, assistant personnel de retouche photo pour Mac et Windows : moins de temps sur les tâches répétitives, plus pour créer.">
+<meta property="og:title" content="ZAZA, assistant de retouche photo">
+<meta property="og:description" content="Moins de temps sur les tâches répétitives, plus pour créer. Pour Mac et Windows, 100 % local.">
+<meta property="og:image" content="https://zazaapplication.github.io/img/partage.jpg">
+<meta property="og:url" content="https://zazaapplication.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b110e;--bg2:#111a15;--card:#15201a;--line:#24342b;--ink:#eef5f0;--soft:#a9bbb0;--mint:#62dba0;--mint2:#2fae72;--pink:#f4b6c2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--mint)}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,17,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",sans-serif;letter-spacing:.14em;color:var(--ink);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{margin-left:auto;display:flex;gap:22px;overflow-x:auto}
+nav .links a{color:var(--soft);text-decoration:none;font-size:15px;white-space:nowrap}
+nav .links a:hover{color:var(--ink)}
+.hero{background:radial-gradient(900px 520px at 78% 30%,rgba(98,219,160,.20),transparent 65%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin:22px 0 30px;max-width:34em}
+.hero h1 span{display:block;color:var(--mint)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--soft);font-size:14px;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none}
+.btn.p{background:linear-gradient(180deg,var(--mint),var(--mint2));color:#06140c}
+.btn.g{border:1px solid var(--line);color:var(--ink)}
+.mac{border-radius:14px;background:#1b2520;border:1px solid #2c3d33;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden}
+.mac .bar{height:30px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#202b25}
+.mac .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.mac .bar i+i{background:#febc2e}.mac .bar i+i+i{background:#28c840}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);background:var(--bg2)}
+.stats div{padding:26px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(24px,3vw,34px) "Inter Tight",sans-serif;color:var(--mint)}
+.stats span{color:var(--soft);font-size:15px}
+.intro{max-width:46em;margin-bottom:44px}
+.intro p{color:var(--soft);font-size:18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{color:var(--soft);margin-top:8px;font-size:15.5px}
+.card .ic{width:42px;height:42px;border-radius:11px;background:rgba(98,219,160,.12);display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:22px;height:22px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card.star{grid-column:span 2;background:linear-gradient(135deg,#183026,#13201a);border-color:#2f5040}
+.card.star h3{font-size:24px}
+.tag{display:inline-block;font-size:13px;color:var(--mint);border:1px solid #2f5040;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.strengths{background:var(--mint);color:#07160e}
+.strengths h2{max-width:16em}
+.strengths .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.strengths h3{font-size:21px;margin-bottom:10px}
+.strengths p{color:#163a27}
+.shot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:64px}
+.shot:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.shot:nth-of-type(even) .mac{order:2}
+.shot h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.shot p{color:var(--soft);font-size:17px}
+.shot ul{margin:16px 0 0;padding-left:20px;color:var(--soft)}
+.shot li{margin:6px 0}
+.easy{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.steps div{border-top:3px solid var(--mint);padding-top:18px}
+.steps b{font:800 40px "Inter Tight",sans-serif;color:var(--mint);display:block;line-height:1}
+.steps h3{margin:12px 0 6px}
+.steps p{color:var(--soft);font-size:15.5px}
+.formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.formats span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--soft)}
+.formats span.k{color:var(--ink);border-color:#2f5040}
+.apps{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.apps span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.two p{color:var(--soft);margin-top:14px;font-size:17px}
+footer{border-top:1px solid var(--line);padding-block:44px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between}
+footer b{color:var(--ink)}
+@media(max-width:900px){
+ .hero .wrap,.shot,.shot:nth-of-type(even),.two{grid-template-columns:minmax(0,1fr)}
+ .shot:nth-of-type(even) .mac{order:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .strengths .cols,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div:nth-child(3){border-left:0}
+ .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+ nav .links{display:none}
+ .grid,.strengths .cols,.steps{grid-template-columns:minmax(0,1fr)}
+ .card.star{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top"><img src="img/icone.png" alt="">ZAZA</a>
+ <div class="links"><a href="#outils">Ce que fait ZAZA</a><a href="#forces">Points forts</a><a href="#captures">Aperçu</a><a href="#simple">Simplicité</a></div>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+ <div>
+  <span class="pill">Your Personal Retouch Assistant · pour Mac et Windows</span>
+  <h1>Les tâches répétitives, c'est ZAZA.<span>Le regard, c'est toi.</span></h1>
+  <p class="lead">ZAZA est ton assistant personnel de retouche photo. Il apprend ton style, nettoie tes images, change les fonds, règle la lumière et vérifie la qualité : tu gagnes des heures sur chaque série, sans perdre en qualité.</p>
+  <div class="cta"><a class="btn p" href="#outils">Découvrir ZAZA</a><a class="btn g" href="#captures">Voir l'application</a></div>
+ </div>
+ <div class="mac"><div class="bar"><i></i><i></i><i></i></div><img src="img/accueil.jpg" alt="Écran d'accueil de ZAZA avec ses outils : nouveau traitement, changer le fond, retouche, apprendre mon style, contrôle qualité" width="1280" height="800"></div>
+</div></header>
+
+<section class="stats" aria-label="En bref"><div class="wrap" style="display:contents">
+ <div><b>10 outils</b><span>réunis dans une seule application</span></div>
+ <div><b>4 étapes</b><span>pour traiter une photo ou une série entière</span></div>
+ <div><b>RAW · PSD · TIFF</b><span>tes fichiers pros, en haute qualité</span></div>
+ <div><b>Mac et Windows</b><span>100 % local : tes photos restent sur ton ordinateur</span></div>
+</div></section>
+
+<section class="band" id="outils"><div class="wrap">
+ <div class="intro">
+  <h2>Ce que fait ZAZA</h2>
+  <p>Détourer, nettoyer, harmoniser la lumière, recadrer au bon format… Ces gestes reviennent sur chaque photo. ZAZA les fait pour toi, à ta façon, pour que tu gardes ton temps pour la création.</p>
+ </div>
+ <div class="grid">
+  <div class="card star"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 3v18"/></svg></div><h3>Apprendre mon style <span class="tag">Point fort</span></h3><p>Montre à ZAZA quelques photos avant / après : il apprend ta façon de retoucher et l'applique ensuite à tes nouvelles images. Ton style reste privé, dans ton compte, et n'est jamais perdu lors des mises à jour.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div><h3>Retouche</h3><p>ZAZA reconnaît le sujet (visage, bijou, chaussure…) et fait la retouche qui lui convient, en trois niveaux : naturel, moyen ou fort.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div><h3>Changer le fond</h3><p>Détourage précis, couleur exacte et ombres réalistes. Le sujet est détouré une fois : essaie autant de fonds que tu veux.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3>Lumière automatique</h3><p>Exposition, ombres et hautes lumières équilibrées, pour une série homogène.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/></svg></div><h3>Ambiance colorimétrique</h3><p>La collection d'ambiances ZAZA, tes propres LUT, ou l'ambiance d'une photo de référence, appliquées à toute une série.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3>Balance des blancs</h3><p>Des blancs neutres et des couleurs justes, photo après photo.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></div><h3>Recadrage</h3><p>Formats simples, réseaux sociaux ou impression, redressement et cadrage sur le sujet, sans perte de pixels.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div><h3>Empilement de mise au point</h3><p>Plusieurs prises fusionnées en une image nette de bout en bout, idéal pour les bijoux et les petits objets.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Contrôle qualité</h3><p>Repère ce qui a été oublié avant de livrer : un dernier regard automatique sur chaque image.</p></div>
+  <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg></div><h3>Traitement par lots</h3><p>Une série entière traitée d'un coup, avec les mêmes réglages et les règles de ta catégorie (bijoux, maroquinerie, portrait…).</p></div>
+ </div>
+</div></section>
+
+<section class="strengths band" id="forces"><div class="wrap">
+ <h2>Pensé pour les photographes qui ont mieux à faire que répéter les mêmes gestes.</h2>
+ <div class="cols">
+  <div><h3>Du temps gagné</h3><p>Une série qui prenait une soirée se traite en quelques clics. Tu gardes la main sur le résultat final.</p></div>
+  <div><h3>Ton style, pas un filtre</h3><p>ZAZA apprend de tes propres retouches. Le résultat te ressemble, d'une photo à l'autre.</p></div>
+  <div><h3>L'original intact</h3><p>Ton fichier d'origine n'est jamais modifié. Chaque étape crée une nouvelle version que tu peux comparer.</p></div>
+  <div><h3>Tes photos chez toi</h3><p>Tout se passe sur ton ordinateur. Tes images et ton style ne partent nulle part.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="captures"><div class="wrap">
+ <h2>Un aperçu de ZAZA</h2>
+
+ <div class="shot">
+  <div class="mac"><div class="bar"><i></i><i></i><i></i></div><img src="img/fond-demo.jpg" alt="Outil Changer le fond : un objet en cuir détouré posé sur un fond blanc, avec le choix des couleurs à droite" width="1280" height="800" loading="lazy"></div>
+  <div><h3>Changer le fond en un clic</h3><p>Glisse ta photo : ZAZA détoure le sujet, puis tu choisis le fond. Ici, un objet en cuir posé sur un fond blanc, avec son ombre.</p><ul><li>Plusieurs moteurs de détourage, dont un mode automatique</li><li>Couleur exacte au code près</li><li>Ombres réglables : douce, portée, studio, bijou…</li></ul></div>
+ </div>
+
+ <div class="shot">
+  <div class="mac"><div class="bar"><i></i><i></i><i></i></div><img src="img/recadrage-demo.jpg" alt="Outil Recadrage : cadre 4:5 sur la photo d'un objet en cuir, avec les formats proposés" width="1280" height="800" loading="lazy"></div>
+  <div><h3>Le bon format, tout de suite</h3><p>Choisis un format et ZAZA place le cadre. Redressement automatique, cadrage sur le sujet, rotation et miroir.</p><ul><li>Formats simples : carré, 4:5, 3:2, 16:9…</li><li>Formats réseaux sociaux et impression</li><li>Sans perte : les pixels d'origine sont gardés</li></ul></div>
+ </div>
+
+ <div class="shot">
+  <div class="mac"><div class="bar"><i></i><i></i><i></i></div><img src="img/ambiance-demo.jpg" alt="Outil Ambiance colorimétrique : aperçus d'un objet en cuir avec différentes ambiances de la collection ZAZA" width="1280" height="800" loading="lazy"></div>
+  <div><h3>Une ambiance, toute la série</h3><p>Chaque ambiance s'affiche directement sur ta photo : tu vois le résultat avant de choisir. Un clic, et toute la série prend la même couleur.</p><ul><li>Collection d'ambiances ZAZA</li><li>Tes propres LUT (.cube), privées dans ton compte</li><li>Ou l'ambiance d'une photo de référence</li></ul></div>
+ </div>
+</div></section>
+
+<section class="easy band" id="simple"><div class="wrap">
+ <h2>Ergonomique, intuitif, facile à utiliser.</h2>
+ <p style="color:var(--soft);font-size:18px;margin-top:16px;max-width:44em">Pas besoin d'être expert : ZAZA te guide étape par étape, dans une fenêtre claire où chaque outil est à un clic. Les débutants s'y retrouvent tout de suite, les pros vont plus vite.</p>
+ <div class="steps">
+  <div><b>1</b><h3>Importe</h3><p>Glisse tes photos : RAW, PSD, TIFF, JPEG…</p></div>
+  <div><b>2</b><h3>Choisis</h3><p>Retouche, nouveau fond, ou les deux, et la catégorie de ton sujet.</p></div>
+  <div><b>3</b><h3>Vérifie</h3><p>Compare l'avant et l'après, ajuste si besoin.</p></div>
+  <div><b>4</b><h3>Exporte</h3><p>En haute qualité, ou directement vers ton logiciel habituel.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>Tes fichiers pros, sans compromis.</h2>
+  <p>ZAZA lit les formats des appareils professionnels et exporte en haute qualité.</p>
+  <div class="formats"><span class="k">RAW</span><span>CR2</span><span>CR3</span><span>NEF</span><span>ARW</span><span>RAF</span><span>ORF</span><span>DNG</span><span>3FR</span><span>IIQ</span><span class="k">PSD</span><span class="k">TIFF 8/16 bits</span><span>JPEG</span><span>PNG</span><span>WebP</span><span>HEIC</span></div>
+ </div>
+ <div>
+  <h2>Avec tes logiciels, pas à leur place.</h2>
+  <p>ZAZA fait les tâches répétitives, puis tu continues dans ton outil habituel.</p>
+  <div class="apps"><span>Photoshop</span><span>Lightroom</span><span>Capture One</span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <a class="logo" href="#top"><img src="img/icone.png" alt="">ZAZA</a>
+ <div>© 2026 ZAZA. Tous droits réservés.<br>Créé et géré par <b>Zaza Gnahore</b> · N° TVA : BE 0752.890.046<br><small style="opacity:.7">Photo d'exemple : sac en cuir, image de synthèse créée pour cette page.</small></div>
+</div></footer>
+
+</body>
+</html>
